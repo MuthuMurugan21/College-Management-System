@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Admission | Engineering College{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white p-4">
+                    <h3 class="mb-0 fw-bold">Online Admission Application Form</h3>
+                    <p class="mb-0 small">Please fill all mandatory fields carefully.</p>
+                </div>
+                <div class="card-body p-5 bg-light">
+                    
+                    <form method="post" action="{% url 'admission' %}" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <h5 class="text-primary border-bottom pb-2 mb-4">Personal Details</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">{{ form.name|as_crispy_field }}</div>
+                            <div class="col-md-6">{{ form.father_name|as_crispy_field }}</div>
+                            <div class="col-md-6">{{ form.register_number|as_crispy_field }}</div>
+                            <div class="col-md-6">{{ form.dob|as_crispy_field }}</div>
+                            <div class="col-md-4">{{ form.gender|as_crispy_field }}</div>
+                            <div class="col-md-4">{{ form.religion|as_crispy_field }}</div>
+                            <div class="col-md-4">{{ form.community|as_crispy_field }}</div>
+                        </div>
+
+                        <h5 class="text-primary border-bottom pb-2 mt-5 mb-4">Contact Details</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                {{ form.residence_address|as_crispy_field }}
+                                <div class="mt-2">{{ form.same_as_permanent|as_crispy_field }}</div>
+                            </div>
+                            <div class="col-md-6">{{ form.permanent_address|as_crispy_field }}</div>
+                            <div class="col-md-4">{{ form.district|as_crispy_field }}</div>
+                            <div class="col-md-4">{{ form.state|as_crispy_field }}</div>
+                            <div class="col-md-4">{{ form.pincode|as_crispy_field }}</div>
+                            <div class="col-md-4">{{ form.mobile_number|as_crispy_field }}</div>
+                            <div class="col-md-4">{{ form.parent_mobile|as_crispy_field }}</div>
+                            <div class="col-md-4">{{ form.email|as_crispy_field }}</div>
+                        </div>
+
+                        <h5 class="text-primary border-bottom pb-2 mt-5 mb-4">Course Details</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">{{ form.admission_for|as_crispy_field }}</div>
+                            <div class="col-md-6">{{ form.branch_preferred|as_crispy_field }}</div>
+                        </div>
+
+                        <div class="mt-5 p-4 bg-white border rounded">
+                            {{ form.declaration_accepted|as_crispy_field }}
+                            <div class="form-text text-muted small mt-1">
+                                "I acknowledge that the information given above is true and correct to the best of my knowledge."
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 text-end">
+                            <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">Submit Application</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function copyAddress() {
+        if(document.getElementById('id_same_as_permanent').checked) {
+            document.getElementById('id_permanent_address').value = document.getElementById('id_residence_address').value;
+        } else {
+            document.getElementById('id_permanent_address').value = '';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const admissionForSelect = document.getElementById('id_admission_for');
+        const branchSelect = document.getElementById('id_branch_preferred');
+        
+        if (admissionForSelect && branchSelect) {
+            // Store original options memory
+            const originalOptions = Array.from(branchSelect.options).map(opt => ({
+                value: opt.value,
+                text: opt.text
+            }));
+
+            function updateBranches() {
+                const admissionType = admissionForSelect.value;
+                branchSelect.innerHTML = ''; // Clear current dropdown
+                
+                let allowedBranches = [];
+                // If any BE variation
+                if (admissionType.includes('BE')) {
+                    allowedBranches = [
+                        'Civil Engineering',
+                        'Computer Science and Engineering',
+                        'Electronics & Communication Engineering',
+                        'Electrical and Electronics Engineering',
+                        'Mechanical Engineering',
+                        'Aeronautical Engineering'
+                    ];
+                } 
+                // If ME
+                else if (admissionType === 'ME') {
+                    allowedBranches = [
+                        'Computer Science and Engineering',
+                        'Aeronautical Engineering',
+                        'Applied Electronics',
+                        'Manufacturing Engineering',
+                        'Structural Engineering'
+                    ];
+                }
+                
+                // Always add the default placeholder first
+                branchSelect.appendChild(new Option('Select Branch', ''));
+                
+                // Append only the allowed branches mapped from Python ChoiceField memory
+                originalOptions.forEach(opt => {
+                    if (allowedBranches.includes(opt.value)) {
+                        branchSelect.appendChild(new Option(opt.text, opt.value));
+                    }
+                });
+            }
+
+            admissionForSelect.addEventListener('change', updateBranches);
+            updateBranches(); // Initialize immediately on page load
+        }
+    });
+</script>
+{% endblock %}

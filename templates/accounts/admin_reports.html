@@ -1,0 +1,95 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Reports | SCET{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title mb-0">System Reports</h2>
+</div>
+
+<div class="row g-4">
+    <!-- Student Reports -->
+    <div class="col-md-6">
+        <div class="dark-panel h-100">
+            <div class="panel-header d-flex align-items-center border-bottom border-dark pb-3">
+                <i class="bi bi-person-badge fs-3 text-primary me-3"></i>
+                <h4 class="m-0">Student Reports</h4>
+            </div>
+            <div class="panel-body mt-3">
+                <p style="color: var(--text-muted);" class="mb-4">Export detailed lists of all enrolled students, including contact info, course details, and program types.</p>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'export_students_excel' %}" class="btn btn-outline-info text-start">
+                        <i class="bi bi-file-earmark-spreadsheet me-2"></i> All Students Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Reports -->
+    <div class="col-md-6">
+        <div class="dark-panel h-100">
+            <div class="panel-header d-flex align-items-center border-bottom border-dark pb-3">
+                <i class="bi bi-calendar-check fs-3 text-success me-3"></i>
+                <h4 class="m-0">Attendance Reports</h4>
+            </div>
+            <div class="panel-body mt-3">
+                <p style="color: var(--text-muted);" class="mb-4">Generate monthly attendance sheets and aggregate attendance summaries for all students.</p>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'export_attendance_monthly_excel' %}" class="btn btn-outline-success text-start">
+                        <i class="bi bi-calendar3 me-2"></i> Monthly Attendance (Template)
+                    </a>
+                    <a href="{% url 'export_attendance_summary_excel' %}" class="btn btn-outline-success text-start">
+                        <i class="bi bi-clipboard2-data me-2"></i> Attendance Summary (Template)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fees Reports -->
+    <div class="col-md-6">
+        <div class="dark-panel h-100">
+            <div class="panel-header d-flex align-items-center border-bottom border-dark pb-3">
+                <i class="bi bi-currency-rupee fs-3 text-warning me-3"></i>
+                <h4 class="m-0">Fees Reports</h4>
+            </div>
+            <div class="panel-body mt-3">
+                <p style="color: var(--text-muted);" class="mb-4">Track fee collections, identify pending balances, and export detailed fee receipts across all departments.</p>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'export_fees_collection_excel' %}" class="btn btn-outline-warning text-start">
+                        <i class="bi bi-piggy-bank me-2"></i> Fee Collection Data
+                    </a>
+                    <a href="{% url 'export_fees_pending_excel' %}" class="btn btn-outline-warning text-start">
+                        <i class="bi bi-exclamation-triangle me-2"></i> Pending Fees List
+                    </a>
+                    <a href="{% url 'export_fees_receipts_excel' %}" class="btn btn-outline-warning text-start">
+                        <i class="bi bi-receipt-cutoff me-2"></i> Fee Receipts
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Reports -->
+    <div class="col-md-6">
+        <div class="dark-panel h-100">
+            <div class="panel-header d-flex align-items-center border-bottom border-dark pb-3">
+                <i class="bi bi-person-workspace fs-3 text-danger me-3"></i>
+                <h4 class="m-0">Staff Reports</h4>
+            </div>
+            <div class="panel-body mt-3">
+                <p style="color: var(--text-muted);" class="mb-4">Download comprehensive staff directories and salary/payroll calculation templates.</p>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'export_staff_details_excel' %}" class="btn btn-outline-danger text-start">
+                        <i class="bi bi-person-lines-fill me-2"></i> Staff Details
+                    </a>
+                    <a href="{% url 'export_staff_salary_excel' %}" class="btn btn-outline-danger text-start">
+                        <i class="bi bi-wallet2 me-2"></i> Salary Report (Template)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

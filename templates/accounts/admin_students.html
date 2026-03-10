@@ -1,0 +1,79 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Student Management | SCET{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title mb-0">Student Management</h2>
+    <a href="{% url 'admin_students_add' %}" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add Student</a>
+</div>
+
+<div class="dark-panel">
+    <div class="panel-body">
+        <div class="row mb-4">
+            <div class="col-md-5">
+                <input type="text" class="form-control bg-dark border-secondary text-white" placeholder="Search by name/register no">
+            </div>
+            <div class="col-md-3">
+                <select class="form-control bg-dark border-secondary text-white">
+                    <option>All Status</option>
+                    <option>Active</option>
+                    <option>Graduated</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-primary w-100" style="background-color: #1e3a8a; border: none;">
+                    <i class="bi bi-search"></i> Search
+                </button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-dark table-hover">
+                <thead>
+                    <tr>
+                        <th>Register No</th>
+                        <th>Name</th>
+                        <th>Branch</th>
+                        <th>Year</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.register_number }}</td>
+                        <td>{{ student.user.get_full_name }}</td>
+                        <td>{{ student.branch }}</td>
+                        <td>
+                            {% if student.year == '1' %}<span class="badge bg-primary">1st Year</span>
+                            {% elif student.year == '2' %}<span class="badge bg-info text-dark">2nd Year</span>
+                            {% elif student.year == '3' %}<span class="badge bg-warning text-dark">3rd Year</span>
+                            {% elif student.year == '4' %}<span class="badge bg-success">Final</span>
+                            {% else %}—{% endif %}
+                        </td>
+                        <td>
+                            {% if student.student_type == 'Hostel' %}<span class="badge bg-warning text-dark">Hostel</span>
+                            {% elif student.student_type == 'Irregular' %}<span class="badge bg-secondary">Irregular</span>
+                            {% else %}<span class="badge bg-primary">Regular</span>{% endif %}
+                        </td>
+                        <td><span class="badge bg-success">Active</span></td>
+                        <td>
+                            <a href="{% url 'admin_students_view' student.pk %}" class="btn btn-sm btn-info text-white btn-action"><i class="bi bi-eye"></i></a>
+                            <a href="{% url 'admin_students_edit' student.pk %}" class="btn btn-sm btn-warning text-white btn-action"><i class="bi bi-pencil-square"></i></a>
+                            <a href="{% url 'admin_students_delete' student.pk %}" class="btn btn-sm btn-danger text-white btn-action"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">No students found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

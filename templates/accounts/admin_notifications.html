@@ -1,0 +1,55 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Notifications Management | SCET Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title mb-0">Notifications Center</h2>
+    <a href="{% url 'admin_notifications_add' %}" class="btn btn-primary"><i class="bi bi-megaphone"></i> Publish Notification</a>
+</div>
+
+<div class="dark-panel">
+    <div class="panel-body p-0">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover m-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Title</th>
+                        <th>Target Audience</th>
+                        <th>Date Posted</th>
+                        <th>Posted By</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for notification in notifications %}
+                    <tr>
+                        <td class="ps-4">{{ notification.title }}</td>
+                        <td>
+                            {% if notification.target_audience == 'All' %}
+                                <span class="badge bg-primary">All Users</span>
+                            {% elif notification.target_audience == 'Student' %}
+                                <span class="badge bg-info text-dark">Students Only</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Staff Only</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ notification.created_at|date:"M d, Y" }}</td>
+                        <td>{{ notification.created_by.get_full_name|default:"Admin" }}</td>
+                        <td>
+                            <a href="{% url 'admin_notifications_view' notification.pk %}" class="btn btn-sm btn-info text-white btn-action"><i class="bi bi-eye"></i></a>
+                            <a href="{% url 'admin_notifications_edit' notification.pk %}" class="btn btn-sm btn-warning text-white btn-action"><i class="bi bi-pencil-square"></i></a>
+                            <a href="{% url 'admin_notifications_delete' notification.pk %}" class="btn btn-sm btn-danger text-white btn-action"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">No notifications published yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

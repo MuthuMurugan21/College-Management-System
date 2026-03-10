@@ -1,0 +1,26 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Confirm Deletion | SCET{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 mt-5">
+        <div class="dark-panel border-danger">
+            <div class="panel-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle-fill"></i> Confirm Deletion</h5>
+            </div>
+            <div class="panel-body text-center">
+                <i class="bi bi-trash text-danger" style="font-size: 4rem;"></i>
+                <h4 class="text-white mt-3">Are you sure?</h4>
+                <p class="text-muted">You are about to delete <strong>{{ obj }}</strong>. This action cannot be undone and will remove all associated data (marks, attendance, fees).</p>
+                
+                <form method="post" class="mt-4">
+                    {% csrf_token %}
+                    <a href="javascript:history.back()" class="btn btn-secondary me-2">Cancel</a>
+                    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

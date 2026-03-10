@@ -1,0 +1,95 @@
+{% extends 'admin_base.html' %}
+{% block title %}View Application | SCET{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title mb-0">Admission Application Details</h2>
+    <a href="{% url 'admin_admissions' %}" class="btn btn-outline-light"><i class="bi bi-arrow-left"></i> Back</a>
+</div>
+
+<div class="dark-panel">
+    <div class="panel-header d-flex justify-content-between align-items-center" style="background-color:#1e3a8a;">
+        <h5 class="mb-0 text-white"><i class="bi bi-person-lines-fill"></i> {{ application.name }}</h5>
+        <span class="badge {% if application.status == 'Approved' %}bg-success{% elif application.status == 'Rejected' %}bg-danger{% else %}bg-warning text-dark{% endif %} rounded-pill px-3 py-2 fs-6">
+            {{ application.status }}
+        </span>
+    </div>
+    <div class="panel-body">
+        <div class="row g-4">
+            <!-- Personal Info -->
+            <div class="col-md-6">
+                <h6 class="text-primary border-bottom border-secondary pb-1 mb-3"><i class="bi bi-person-fill"></i> Personal Information</h6>
+                <table class="table table-sm">
+                    <tr><th class="text-muted" style="width:40%">Full Name</th><td>{{ application.name }}</td></tr>
+                    <tr><th class="text-muted">Father's Name</th><td>{{ application.father_name }}</td></tr>
+                    <tr><th class="text-muted">Date of Birth</th><td>{{ application.dob }}</td></tr>
+                    <tr><th class="text-muted">Gender</th><td>{{ application.gender }}</td></tr>
+                    <tr><th class="text-muted">Religion</th><td>{{ application.religion }}</td></tr>
+                    <tr><th class="text-muted">Community</th><td>{{ application.community }}</td></tr>
+                    <tr><th class="text-muted">Register Number</th><td>{{ application.register_number }}</td></tr>
+                </table>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="col-md-6">
+                <h6 class="text-primary border-bottom border-secondary pb-1 mb-3"><i class="bi bi-telephone-fill"></i> Contact Information</h6>
+                <table class="table table-sm">
+                    <tr><th class="text-muted" style="width:40%">Mobile</th><td>{{ application.mobile_number }}</td></tr>
+                    <tr><th class="text-muted">Parent Mobile</th><td>{{ application.parent_mobile }}</td></tr>
+                    <tr><th class="text-muted">Email</th><td>{{ application.email }}</td></tr>
+                    <tr><th class="text-muted">District</th><td>{{ application.district }}</td></tr>
+                    <tr><th class="text-muted">State</th><td>{{ application.state }}</td></tr>
+                    <tr><th class="text-muted">Pincode</th><td>{{ application.pincode }}</td></tr>
+                </table>
+            </div>
+
+            <!-- Course Info -->
+            <div class="col-md-6">
+                <h6 class="text-primary border-bottom border-secondary pb-1 mb-3"><i class="bi bi-journal-bookmark-fill"></i> Course Preference</h6>
+                <table class="table table-sm">
+                    <tr><th class="text-muted" style="width:40%">Admission For</th><td><span class="badge bg-primary">{{ application.admission_for }}</span></td></tr>
+                    <tr><th class="text-muted">Branch Preferred</th><td>{{ application.branch_preferred }}</td></tr>
+                    <tr><th class="text-muted">Applied On</th><td>{{ application.created_at|date:"d M Y, h:i A" }}</td></tr>
+                </table>
+            </div>
+
+            <!-- Address -->
+            <div class="col-md-6">
+                <h6 class="text-primary border-bottom border-secondary pb-1 mb-3"><i class="bi bi-house-fill"></i> Address</h6>
+                <table class="table table-sm">
+                    <tr><th class="text-muted" style="width:40%">Residence</th><td>{{ application.residence_address }}</td></tr>
+                    <tr><th class="text-muted">Permanent</th><td>{{ application.permanent_address }}</td></tr>
+                </table>
+            </div>
+        </div>
+
+        {% if application.status == 'Pending' %}
+        <div class="d-flex gap-3 mt-4 border-top border-secondary pt-3">
+            <form method="post" action="{% url 'admin_admissions_process' application.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="approve">
+                <button type="submit" class="btn btn-success" onclick="return confirm('APPROVE this application?');">
+                    <i class="bi bi-check2-circle"></i> Approve
+                </button>
+            </form>
+            <form method="post" action="{% url 'admin_admissions_process' application.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="reject">
+                <button type="submit" class="btn btn-outline-danger" onclick="return confirm('REJECT this application?');">
+                    <i class="bi bi-x-circle"></i> Reject
+                </button>
+            </form>
+            <a href="{% url 'admin_admissions_delete' application.pk %}" class="btn btn-danger ms-auto">
+                <i class="bi bi-trash"></i> Delete
+            </a>
+        </div>
+        {% else %}
+        <div class="mt-4 text-end border-top border-secondary pt-3">
+            <a href="{% url 'admin_admissions_delete' application.pk %}" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Delete Application
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

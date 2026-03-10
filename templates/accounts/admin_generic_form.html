@@ -1,0 +1,65 @@
+{% extends 'admin_base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ title }} | SCET Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Styling for crispy forms in dark mode */
+    .form-control, .form-select {
+        background-color: #2b2b2b;
+        border-color: #444;
+        color: #fff;
+    }
+    .form-control:focus, .form-select:focus {
+        background-color: #333;
+        color: #fff;
+        border-color: #1e3a8a;
+        box-shadow: 0 0 0 0.25rem rgba(30, 58, 138, 0.25);
+    }
+    .col-form-label {
+        color: #e0e0e0;
+        font-weight: 500;
+    }
+    .text-muted {
+        color: #aaa !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title mb-0">{{ title }}</h2>
+    <a href="{% url back_url %}" class="btn btn-outline-light"><i class="bi bi-arrow-left"></i> Back to List</a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="dark-panel">
+            <div class="panel-header">
+                <h5 class="mb-0 text-white"><i class="bi bi-pencil-square"></i> Form Details</h5>
+            </div>
+            <div class="panel-body">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    {{ form|crispy }}
+                    
+                    <div class="mt-4 text-end">
+                        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-save"></i> Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

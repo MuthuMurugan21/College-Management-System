@@ -1,0 +1,170 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Admin Dashboard | SCET{% endblock %}
+
+{% block content %}
+<h2 class="page-title">Admin Dashboard</h2>
+
+<!-- Dashboard Metrics -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <a href="{% url 'admin_students' %}" class="text-decoration-none">
+            <div class="metric-card" style="cursor:pointer;">
+                <div class="metric-icon" style="background-color: #1a4a98;">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <div class="metric-info">
+                    <h3>{{ students_count|default:"0" }}</h3>
+                    <p>Total Students</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{% url 'admin_staff' %}" class="text-decoration-none">
+            <div class="metric-card" style="cursor:pointer;">
+                <div class="metric-icon" style="background-color: #6366f1;">
+                    <i class="bi bi-person-video3"></i>
+                </div>
+                <div class="metric-info">
+                    <h3>{{ staff_count|default:"0" }}</h3>
+                    <p>Total Staff</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{% url 'admin_fees' %}" class="text-decoration-none">
+            <div class="metric-card" style="cursor:pointer;">
+                <div class="metric-icon bg-success">
+                    <i class="bi bi-currency-rupee"></i>
+                </div>
+                <div class="metric-info">
+                    <h3>&#8377;{{ total_collected|default:"0" }}</h3>
+                    <p>Fees Collected</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{% url 'admin_fees' %}" class="text-decoration-none">
+            <div class="metric-card" style="cursor:pointer;">
+                <div class="metric-icon bg-danger">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <div class="metric-info">
+                    <h3>&#8377;{{ total_pending|default:"0" }}</h3>
+                    <p>Fees Pending</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="dark-panel">
+            <div class="panel-header" style="background-color: #1a4a98;">
+                <h5 class="mb-0 text-white"><i class="bi bi-lightning-fill"></i> Quick Actions</h5>
+            </div>
+            <div class="panel-body">
+                <div class="row g-3">
+                    <div class="col-md-2 col-sm-4">
+                        <a href="{% url 'admin_students_add' %}" class="btn btn-outline-primary w-100 py-3 d-flex flex-column align-items-center">
+                            <i class="bi bi-person-plus fs-4 mb-1"></i> Add Student
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <a href="{% url 'admin_staff_add' %}" class="btn btn-outline-info w-100 py-3 d-flex flex-column align-items-center">
+                            <i class="bi bi-person-badge fs-4 mb-1"></i> Add Staff
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <a href="{% url 'admin_courses_add' %}" class="btn btn-outline-warning w-100 py-3 d-flex flex-column align-items-center">
+                            <i class="bi bi-book fs-4 mb-1"></i> Add Course
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <a href="{% url 'admin_fees_add' %}" class="btn btn-outline-success w-100 py-3 d-flex flex-column align-items-center">
+                            <i class="bi bi-receipt fs-4 mb-1"></i> Add Fee Record
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <a href="{% url 'admin_notifications_add' %}" class="btn btn-outline-secondary w-100 py-3 d-flex flex-column align-items-center">
+                            <i class="bi bi-megaphone fs-4 mb-1"></i> Notify
+                        </a>
+                    </div>
+                    <div class="col-md-2 col-sm-4">
+                        <a href="{% url 'admin_students' %}" class="btn btn-outline-dark w-100 py-3 d-flex flex-column align-items-center">
+                            <i class="bi bi-people fs-4 mb-1"></i> All Students
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Admissions + Fee Summary -->
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="dark-panel h-100">
+            <div class="panel-header">
+                <i class="bi bi-person-check"></i> Recent Admissions
+            </div>
+            <div class="panel-body p-0">
+                {% if recent_admissions %}
+                    <table class="table table-dark table-hover m-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Name</th>
+                                <th>Course</th>
+                                <th>Branch</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ad in recent_admissions %}
+                            <tr>
+                                <td class="ps-4">{{ ad.name }}</td>
+                                <td>{{ ad.course_type }}</td>
+                                <td>{{ ad.preferred_branch }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <div class="empty-state p-4">
+                        <p class="mb-0 text-muted">No recent admissions</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="dark-panel h-100">
+            <div class="panel-header">
+                <i class="bi bi-wallet2"></i> Fee Summary
+            </div>
+            <div class="panel-body">
+                <div class="d-flex justify-content-between mb-3 border-bottom border-dark pb-2">
+                    <span class="text-body">Total Collected:</span>
+                    <strong class="text-success"><i class="bi bi-currency-rupee"></i> {{ total_collected|default:"0" }}</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-4 border-bottom border-dark pb-2">
+                    <span class="text-body">Pending Balance:</span>
+                    <strong class="text-danger"><i class="bi bi-currency-rupee"></i> {{ total_pending|default:"0" }}</strong>
+                </div>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <a href="{% url 'admin_fees' %}" class="btn btn-primary w-100">View Fees</a>
+                    </div>
+                    <div class="col-6">
+                        <a href="{% url 'admin_fees_add' %}" class="btn btn-outline-primary w-100">Add Record</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

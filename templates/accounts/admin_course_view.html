@@ -1,0 +1,66 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}View Course | SCET Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title mb-0">Course Details: {{ course.name }}</h2>
+    <div>
+        <a href="{% url 'admin_courses_edit' course.pk %}" class="btn btn-warning text-white me-2"><i class="bi bi-pencil-square"></i> Edit</a>
+        <a href="{% url 'admin_courses' %}" class="btn btn-outline-light"><i class="bi bi-arrow-left"></i> Back to List</a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <div class="dark-panel">
+            <div class="panel-header text-white" style="background-color: #1a4a98;">
+                <h5 class="mb-0"><i class="bi bi-book"></i> Course Information</h5>
+            </div>
+            <div class="panel-body">
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Course Name</div>
+                    <div class="col-sm-8 text-white fw-bold">{{ course.name }}</div>
+                </div>
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Course Code</div>
+                    <div class="col-sm-8 text-white">{{ course.code|default:"—" }}</div>
+                </div>
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Program Type</div>
+                    <div class="col-sm-8">
+                        <span class="badge {% if course.program_type == 'M.E' %}bg-warning text-dark{% else %}bg-primary{% endif %} me-1">{{ course.program_type }}</span>
+                    </div>
+                </div>
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Level</div>
+                    <div class="col-sm-8">
+                        <span class="badge {% if course.level == 'PG' %}bg-success{% else %}bg-info text-dark{% endif %}">{{ course.level }}</span>
+                    </div>
+                </div>
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Duration</div>
+                    <div class="col-sm-8 text-white">{{ course.duration_years }} Years</div>
+                </div>
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Branches / Specialization</div>
+                    <div class="col-sm-8">
+                        {% if course.branches %}
+                            {% for branch in course.branches.split %}
+                            <span class="badge bg-secondary me-1 mb-1">{{ branch }}</span>
+                            {% endfor %}
+                            <div class="text-white-50 mt-1 small">{{ course.branches }}</div>
+                        {% else %}
+                            <span class="text-muted">—</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-sm-4 text-light">Description</div>
+                    <div class="col-sm-8 text-white">{{ course.description|default:"No description provided." }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

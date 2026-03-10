@@ -1,0 +1,92 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}View Student | SCET{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title mb-0">Student Profile: {{ student.user.get_full_name }}</h2>
+    <div>
+        <a href="{% url 'admin_students_edit' student.pk %}" class="btn btn-warning text-white me-2"><i class="bi bi-pencil-square"></i> Edit</a>
+        <a href="{% url 'admin_students' %}" class="btn btn-outline-light"><i class="bi bi-arrow-left"></i> Back to List</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="dark-panel p-4 text-center">
+            <div class="mb-3">
+                {% if student.profile_photo %}
+                <img src="{{ student.profile_photo.url }}" class="rounded-circle img-thumbnail bg-dark border-secondary" style="width: 150px; height: 150px; object-fit: cover;" alt="Profile Photo">
+                {% else %}
+                <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center text-white mx-auto" style="width: 150px; height: 150px; font-size: 4rem;">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                {% endif %}
+            </div>
+            <h4 class="text-white mb-1">{{ student.user.get_full_name }}</h4>
+            <p class="text-muted mb-2">{{ student.register_number }}</p>
+            <span class="badge bg-success mb-3">Active Student</span>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="dark-panel">
+            <div class="panel-header text-white" style="background-color: #1a4a98;">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Profile Data</h5>
+            </div>
+            <div class="panel-body">
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Full Name</div>
+                    <div class="col-sm-8 text-white">{{ student.user.get_full_name }}</div>
+                </div>
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Email</div>
+                    <div class="col-sm-8 text-white">{{ student.user.email }}</div>
+                </div>
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Username</div>
+                    <div class="col-sm-8 text-white">{{ student.user.username }}</div>
+                </div>
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Date of Birth</div>
+                    <div class="col-sm-8 text-white">{{ student.dob }}</div>
+                </div>
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Branch / Course</div>
+                    <div class="col-sm-8 text-white">{{ student.branch }}</div>
+                </div>
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Year</div>
+                    <div class="col-sm-8">
+                        {% if student.year == '1' %}<span class="badge bg-primary">First Year</span>
+                        {% elif student.year == '2' %}<span class="badge bg-info text-dark">Second Year</span>
+                        {% elif student.year == '3' %}<span class="badge bg-warning text-dark">Third Year</span>
+                        {% elif student.year == '4' %}<span class="badge bg-success">Final Year</span>
+                        {% else %}<span class="text-muted">—</span>{% endif %}
+                    </div>
+                </div>
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Student Type</div>
+                    <div class="col-sm-8">
+                        {% if student.student_type == 'Hostel' %}<span class="badge bg-warning text-dark">🏠 Hostel</span>
+                        {% elif student.student_type == 'Irregular' %}<span class="badge bg-secondary">⚠ Irregular</span>
+                        {% else %}<span class="badge bg-primary">✓ Regular</span>{% endif %}
+                        {% if student.is_transport_student %}<span class="badge bg-success ms-2">🚌 Transport</span>{% endif %}
+                    </div>
+                </div>
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Father's Name</div>
+                    <div class="col-sm-8 text-white">{{ student.father_name|default:"Not provided" }}</div>
+                </div>
+                <div class="row mb-3 border-bottom border-dark pb-3">
+                    <div class="col-sm-4 text-light">Contact Number</div>
+                    <div class="col-sm-8 text-white">{{ student.contact_number|default:"Not provided" }}</div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-sm-4 text-light">Address</div>
+                    <div class="col-sm-8 text-white">{{ student.address|default:"Not provided" }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

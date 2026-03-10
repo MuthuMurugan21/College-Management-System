@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Department | Engineering College{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="text-primary fw-bold text-center mb-5">Our Departments & Courses</h2>
+    
+    <div class="row g-4">
+        {% for course in courses %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4">
+                    <span class="badge bg-primary mb-2">{{ course.level }}</span>
+                    <h4 class="card-title text-dark fw-bold">{{ course.name }}</h4>
+                    <p class="card-text text-muted">{{ course.description|default:"A comprehensive program designed to build strong foundations and advanced skills to meet modern industry demands." }}</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 text-end pb-4 pe-4">
+                    <a href="#" class="btn btn-outline-primary btn-sm rounded-pill px-3">View Faculty</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted py-5">
+            <p>Courses are being updated. Check back soon!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

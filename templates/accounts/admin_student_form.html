@@ -1,0 +1,96 @@
+{% extends 'admin_base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ action }} Student | SCET{% endblock %}
+
+{% block extra_css %}
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title mb-0">{{ action }} Student</h2>
+    <a href="{% url 'admin_students' %}" class="btn btn-outline-light"><i class="bi bi-arrow-left"></i> Back to List</a>
+</div>
+
+<div class="dark-panel">
+    <div class="panel-header">
+        <h5 class="mb-0 text-white">Student Details</h5>
+    </div>
+    <div class="panel-body">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <h5 class="text-primary mb-3 border-bottom border-secondary pb-2">Account Information</h5>
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    {{ user_form.username|as_crispy_field }}
+                </div>
+                <div class="col-md-6">
+                    {{ user_form.email|as_crispy_field }}
+                </div>
+                 <div class="col-md-6">
+                    {{ user_form.first_name|as_crispy_field }}
+                </div>
+                <div class="col-md-6">
+                    {{ user_form.last_name|as_crispy_field }}
+                </div>
+                <div class="col-md-6">
+                    {{ user_form.password|as_crispy_field }}
+                    {% if action == 'Edit' %}
+                    <small class="text-muted d-block mt-n2 mb-3">Leave blank if you don't want to change the password.</small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <h5 class="text-primary mb-3 border-bottom border-secondary pb-2">Personal Information</h5>
+            <div class="row">
+                <div class="col-md-6">
+                    {{ profile_form.register_number|as_crispy_field }}
+                </div>
+                <div class="col-md-6">
+                    {{ profile_form.dob|as_crispy_field }}
+                </div>
+                <div class="col-md-4">
+                    {{ profile_form.branch|as_crispy_field }}
+                </div>
+                <div class="col-md-2">
+                    {{ profile_form.year|as_crispy_field }}
+                </div>
+                <div class="col-md-4">
+                    {{ profile_form.student_type|as_crispy_field }}
+                </div>
+                <div class="col-md-2 d-flex align-items-center pt-3">
+                    <div class="form-check mt-3">
+                        {{ profile_form.is_transport_student }}
+                        <label class="form-check-label text-light ms-2" for="id_is_transport_student">
+                            <i class="bi bi-bus-front"></i> Transport Student
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    {{ profile_form.father_name|as_crispy_field }}
+                </div>
+                <div class="col-md-6">
+                    {{ profile_form.contact_number|as_crispy_field }}
+                </div>
+                <div class="col-12">
+                    {{ profile_form.address|as_crispy_field }}
+                </div>
+            </div>
+            
+            <div class="mt-4 text-end">
+                <button type="submit" class="btn btn-primary px-4"><i class="bi bi-save"></i> Save Student</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

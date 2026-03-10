@@ -1,0 +1,93 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Admissions Review | SCET{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title mb-0">Admission Applications Review</h2>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="dark-panel">
+    <div class="panel-body p-0">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover m-0 align-middle">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Applicant Data</th>
+                        <th>Program Preferred</th>
+                        <th>Contact Email</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications %}
+                    <tr>
+                        <td class="ps-4">
+                            <strong>{{ app.name }}</strong><br>
+                            <small class="text-muted">No: {{ app.register_number }}</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-primary">{{ app.admission_for }}</span><br>
+                            <small class="text-muted">{{ app.branch_preferred }}</small>
+                        </td>
+                        <td>
+                            {{ app.email }}<br>
+                            <small class="text-muted"><i class="bi bi-telephone-fill"></i> {{ app.mobile_number }}</small>
+                        </td>
+                        <td>
+                            {% if app.status == 'Approved' %}
+                                <span class="badge bg-success rounded-pill px-3 py-2"><i class="bi bi-check-circle-fill"></i> Approved</span>
+                            {% elif app.status == 'Rejected' %}
+                                <span class="badge bg-danger rounded-pill px-3 py-2"><i class="bi bi-x-circle-fill"></i> Rejected</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark rounded-pill px-3 py-2"><i class="bi bi-clock-fill"></i> Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if app.status == 'Pending' %}
+                                <div class="d-flex gap-1 flex-wrap">
+                                    <a href="{% url 'admin_admissions_view' app.pk %}" class="btn btn-sm btn-info text-white btn-action" title="View Details"><i class="bi bi-eye"></i></a>
+                                    <form method="post" action="{% url 'admin_admissions_process' app.pk %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action" value="approve">
+                                        <button type="submit" class="btn btn-sm btn-success btn-action" title="Approve" onclick="return confirm('APPROVE this application?');"><i class="bi bi-check2"></i></button>
+                                    </form>
+                                    <form method="post" action="{% url 'admin_admissions_process' app.pk %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action" value="reject">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger btn-action" title="Reject" onclick="return confirm('REJECT this application?');"><i class="bi bi-x-lg"></i></button>
+                                    </form>
+                                    <a href="{% url 'admin_admissions_delete' app.pk %}" class="btn btn-sm btn-danger btn-action" title="Delete"><i class="bi bi-trash"></i></a>
+                                </div>
+                            {% else %}
+                                <div class="d-flex gap-1">
+                                    <a href="{% url 'admin_admissions_view' app.pk %}" class="btn btn-sm btn-info text-white btn-action" title="View Details"><i class="bi bi-eye"></i></a>
+                                    <a href="{% url 'admin_admissions_delete' app.pk %}" class="btn btn-sm btn-danger btn-action" title="Delete"><i class="bi bi-trash"></i></a>
+                                </div>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                            No admission applications have been submitted yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

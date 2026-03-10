@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Gallery | Engineering College{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="text-primary fw-bold text-center mb-5">Campus Gallery</h2>
+    
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for img in images %}
+        <div class="col">
+            <div class="card h-100 border-0 shadow-sm overflow-hidden">
+                <img src="{{ img.image.url }}" class="card-img-top w-100 object-fit-cover" alt="{{ img.title }}" style="height: 250px;">
+                <div class="card-body text-center p-3">
+                    <h6 class="card-title fw-bold text-dark mb-1">{{ img.title }}</h6>
+                    <span class="badge text-bg-light text-muted">{{ img.category }}</span>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <!-- Placeholders if no dynamic images exist -->
+        <div class="col">
+            <div class="card border-0 shadow-sm overflow-hidden text-center rounded">
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&h=400&fit=crop" style="height: 250px; object-fit: cover;" alt="Placeholder">
+                <div class="p-3"><h6 class="fw-bold m-0 text-dark">Main Campus</h6></div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card border-0 shadow-sm overflow-hidden text-center rounded">
+                <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=600&h=400&fit=crop" style="height: 250px; object-fit: cover;" alt="Placeholder">
+                <div class="p-3"><h6 class="fw-bold m-0 text-dark">Library</h6></div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card border-0 shadow-sm overflow-hidden text-center rounded">
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&h=400&fit=crop" style="height: 250px; object-fit: cover;" alt="Placeholder">
+                <div class="p-3"><h6 class="fw-bold m-0 text-dark">Computer Lab</h6></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

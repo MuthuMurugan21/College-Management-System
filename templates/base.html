@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SATYAM COLLEGE OF ENGINEERING AND TECHNOLOGY{% endblock %}</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        /* ── Brand Color: Navy Blue ─── */
+        :root {
+            --bs-primary: #1e3a8a;
+            --bs-primary-rgb: 30, 58, 138;
+            --brand: #1e3a8a;
+            --brand-light: #2a4fc4;
+            --brand-dark: #142966;
+        }
+        .bg-primary { background-color: var(--brand) !important; }
+        .btn-primary { background-color: var(--brand) !important; border-color: var(--brand) !important; }
+        .btn-primary:hover { background-color: var(--brand-light) !important; border-color: var(--brand-light) !important; }
+        .btn-outline-primary { color: var(--brand) !important; border-color: var(--brand) !important; }
+        .btn-outline-primary:hover { background-color: var(--brand) !important; color: #fff !important; }
+        .text-primary { color: var(--brand) !important; }
+        .border-primary { border-color: var(--brand) !important; }
+        .navbar-brand { font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; white-space: normal; line-height: 1.2; }
+        .navbar-brand img { height: 45px; width: auto; margin-right: 12px; }
+        .nav-link { font-weight: 500; }
+        .footer { background-color: var(--brand-dark); color: white; padding: 20px 0; margin-top: 40px; }
+        .marquee-container { background-color: #dbe4f8; color: var(--brand); padding: 10px; font-weight: bold; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <img src="{% static 'images/logo.png' %}" alt="SCET Logo">
+                <span class="d-none d-sm-inline">SATYAM COLLEGE OF <br class="d-md-none"> ENGINEERING AND TECHNOLOGY</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'admission' %}">Admission</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'department' %}">Department</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'gallery' %}">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+                    {% if user.is_authenticated %}
+                    <li class="nav-item"><a class="nav-link btn btn-outline-light ms-3 px-3 rounded-pill fw-bold"
+                            href="{% url 'dashboard' %}">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-danger ms-2 px-3 rounded-pill fw-bold"
+                            href="{% url 'logout' %}">Logout</a></li>
+                    {% else %}
+                    <li class="nav-item"><a class="nav-link btn btn-light text-primary ms-3 px-3 rounded-pill fw-bold"
+                            href="{% url 'login' %}">Login</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="container mt-3 position-absolute top-0 start-50 translate-middle-x z-3 w-50">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm text-center">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main class="min-vh-100">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer text-center mt-auto">
+        <div class="container">
+            <p class="mb-0">&copy; {% now "Y" %} SATYAM COLLEGE OF ENGINEERING AND TECHNOLOGY. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

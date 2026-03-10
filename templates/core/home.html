@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Home | Engineering College{% endblock %}
+
+{% block content %}
+<!-- Running Notifications -->
+{% if notifications %}
+<div class="marquee-container shadow-sm">
+    <marquee onmouseover="this.stop();" onmouseout="this.start();">
+        {% for note in notifications %}
+            <span class="badge bg-primary rounded-pill me-2">New</span><strong>{{ note.created_at|date:"M d" }}:</strong> {{ note.title }} &nbsp; | &nbsp;
+        {% endfor %}
+    </marquee>
+</div>
+{% endif %}
+
+<div class="container-fluid p-0">
+    <div class="row g-0">
+        <!-- Left Side: Slider -->
+        <div class="col-lg-8">
+            <div id="collegeSlider" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1200&h=600&fit=crop" class="d-block w-100" style="object-fit: cover; height: 75vh;" alt="Campus">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                            <h2 class="fw-bold">Welcome to Engineering Excellence</h2>
+                            <p class="fs-5">Empowering students to build the future through innovation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Side: Announcements -->
+        <div class="col-lg-4 bg-light p-5" style="height: 75vh; overflow-y: auto;">
+            <div class="d-flex align-items-center mb-4 border-bottom pb-2">
+                <h3 class="text-primary mb-0 fw-bold">Latest Announcements</h3>
+            </div>
+            
+            <ul class="list-group list-group-flush gap-2">
+                {% for note in notifications %}
+                    <li class="list-group-item bg-white border rounded shadow-sm p-3">
+                        <h6 class="mb-2 fw-bold text-dark">{{ note.title }}</h6>
+                        <p class="text-muted small mb-0">{{ note.message|truncatewords:15 }}</p>
+                        <div class="mt-2 text-end">
+                            <span class="badge text-bg-secondary"><small>{{ note.created_at|date:"F d, Y" }}</small></span>
+                        </div>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item bg-transparent text-center text-muted border-0 mt-5">
+                        <i>No new announcements at the moment.</i>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

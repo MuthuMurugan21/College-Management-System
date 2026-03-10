@@ -1,0 +1,274 @@
+{% extends 'admin_base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ title }} | SCET Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-control, .form-select {
+        background-color: #2b2b2b;
+        border-color: #444;
+        color: #fff;
+    }
+    .form-control:focus, .form-select:focus {
+        background-color: #333;
+        color: #fff;
+        border-color: #1e3a8a;
+        box-shadow: 0 0 0 0.25rem rgba(30, 58, 138, 0.25);
+    }
+    .col-form-label { color: #e0e0e0; font-weight: 500; }
+    .student-type-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    .fee-section { border-left: 4px solid #1e3a8a; padding-left: 16px; }
+    #fee-auto-info { border: 1px solid #444; border-radius: 8px; padding: 12px 16px; }
+    .fee-auto-chip {
+        display: inline-block;
+        background: #1a3060;
+        color: #7eb3ff;
+        border-radius: 20px;
+        padding: 3px 10px;
+        font-size: 0.8rem;
+        margin: 2px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title mb-0">{{ title }}</h2>
+    <a href="{% url 'admin_fees' %}" class="btn btn-outline-light"><i class="bi bi-arrow-left"></i> Back to List</a>
+</div>
+
+<div class="dark-panel">
+    <div class="panel-header" style="background-color: #1e3a8a;">
+        <h5 class="mb-0 text-white"><i class="bi bi-receipt"></i> Fee Record Details</h5>
+    </div>
+    <div class="panel-body">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" id="feeForm">
+            {% csrf_token %}
+            
+            <!-- Student Selection -->
+            <div class="mb-4">
+                <h5 class="text-primary border-bottom border-secondary pb-2 mb-3"><i class="bi bi-person-fill"></i> Student</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        {{ form.student|as_crispy_field }}
+                    </div>
+                    <div class="col-md-6 d-flex align-items-end pb-3">
+                        <div id="fee-auto-info" class="w-100 bg-dark" style="display:none!important;">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="bi bi-info-circle text-info"></i>
+                                <strong class="text-light" id="student-type-label">-</strong>
+                                <span id="transport-badge" class="fee-auto-chip" style="display:none;">🚌 Transport</span>
+                            </div>
+                            <div class="small text-muted mb-1">Auto-filled fees based on student type:</div>
+                            <div id="auto-fill-chips"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fee Breakdown -->
+            <div class="mb-4">
+                <h5 class="text-primary border-bottom border-secondary pb-2 mb-3"><i class="bi bi-currency-rupee"></i> Fee Breakdown</h5>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        {{ form.semester_fee|as_crispy_field }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.lab_fee|as_crispy_field }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.hostel_fee|as_crispy_field }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.transport_fee|as_crispy_field }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.fine|as_crispy_field }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.other_fee|as_crispy_field }}
+                    </div>
+                </div>
+                <div class="mt-3 p-3 rounded" style="background:#1a1a2e; border: 1px solid #444;">
+                    <div class="d-flex justify-content-end align-items-center gap-4">
+                        <span class="text-muted">Live Total:</span>
+                        <h4 class="text-white fw-bold mb-0">&#8377;<span id="live-total">0.00</span></h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Status -->
+            <div class="mb-4">
+                <h5 class="text-primary border-bottom border-secondary pb-2 mb-3"><i class="bi bi-calendar-check"></i> Payment Details</h5>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        {{ form.due_date|as_crispy_field }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.status|as_crispy_field }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.paid_on|as_crispy_field }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-end">
+                <button type="submit" class="btn btn-primary px-5"><i class="bi bi-save"></i> Save Fee Record</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Default fee amounts per student type (admin can configure)
+const FEE_DEFAULTS = {
+    'Irregular': {
+        semester_fee: 15000,
+        lab_fee: 0,
+        hostel_fee: 0,
+        transport_fee: 0,
+        fine: 0,
+        other_fee: 500
+    },
+    'Regular': {
+        semester_fee: 15000,
+        lab_fee: 2000,
+        hostel_fee: 0,
+        transport_fee: 0,
+        fine: 0,
+        other_fee: 0
+    },
+    'Hostel': {
+        semester_fee: 15000,
+        lab_fee: 2000,
+        hostel_fee: 25000,
+        transport_fee: 0,
+        fine: 0,
+        other_fee: 0
+    }
+};
+
+const FEE_FIELDS = ['semester_fee', 'lab_fee', 'hostel_fee', 'transport_fee', 'fine', 'other_fee'];
+const FEE_LABELS = {
+    semester_fee: 'Semester Fee',
+    lab_fee: 'Lab Fee',
+    hostel_fee: 'Hostel Fee',
+    transport_fee: 'Transport Fee',
+    fine: 'Fine',
+    other_fee: 'Other Fees'
+};
+
+function updateLiveTotal() {
+    let total = 0;
+    FEE_FIELDS.forEach(function(field) {
+        const el = document.getElementById('id_' + field);
+        if (el) total += parseFloat(el.value) || 0;
+    });
+    document.getElementById('live-total').textContent = total.toFixed(2);
+}
+
+function showAutoInfo(studentType, isTransport) {
+    const infoBox = document.getElementById('fee-auto-info');
+    const label = document.getElementById('student-type-label');
+    const transportBadge = document.getElementById('transport-badge');
+    const chipsContainer = document.getElementById('auto-fill-chips');
+
+    infoBox.style.display = 'block';
+    label.textContent = studentType + ' Student';
+
+    if (isTransport) {
+        transportBadge.style.display = 'inline-block';
+    } else {
+        transportBadge.style.display = 'none';
+    }
+
+    const defaults = FEE_DEFAULTS[studentType] || {};
+    chipsContainer.innerHTML = '';
+    FEE_FIELDS.forEach(function(field) {
+        if (defaults[field] > 0) {
+            const chip = document.createElement('span');
+            chip.className = 'fee-auto-chip';
+            chip.textContent = FEE_LABELS[field] + ': ₹' + defaults[field].toLocaleString();
+            chipsContainer.appendChild(chip);
+        }
+    });
+    if (isTransport) {
+        const chip = document.createElement('span');
+        chip.className = 'fee-auto-chip';
+        chip.style.background = '#1a3a20';
+        chip.style.color = '#7ecb7e';
+        chip.textContent = 'Transport Fee: enabled';
+        chipsContainer.appendChild(chip);
+    }
+}
+
+function applyDefaults(studentType, isTransport) {
+    const defaults = FEE_DEFAULTS[studentType] || {};
+    FEE_FIELDS.forEach(function(field) {
+        const el = document.getElementById('id_' + field);
+        if (el) el.value = defaults[field] || 0;
+    });
+    // Transport fee: always unlocked, set to non-zero if transport student
+    const transportEl = document.getElementById('id_transport_fee');
+    if (transportEl && isTransport) {
+        transportEl.value = 5000; // default transport fee
+    }
+    updateLiveTotal();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    // Attach live-total calculation to all fee inputs
+    FEE_FIELDS.forEach(function(field) {
+        const el = document.getElementById('id_' + field);
+        if (el) el.addEventListener('input', updateLiveTotal);
+    });
+    updateLiveTotal();
+
+    const studentSelect = document.getElementById('id_student');
+    if (!studentSelect) return;
+
+    // Only auto-fill on new record (action = Add)
+    const isAdd = "{{ action }}" === "Add";
+
+    studentSelect.addEventListener('change', function() {
+        const studentId = this.value;
+        if (!studentId) return;
+
+        fetch('/accounts/api/student-info/' + studentId + '/')
+            .then(r => r.json())
+            .then(data => {
+                if (data.error) return;
+                showAutoInfo(data.student_type, data.is_transport);
+                if (isAdd) {
+                    applyDefaults(data.student_type, data.is_transport);
+                }
+            })
+            .catch(console.error);
+    });
+
+    // Trigger on load if student already selected (edit mode)
+    if (studentSelect.value) {
+        studentSelect.dispatchEvent(new Event('change'));
+    }
+});
+</script>
+{% endblock %}
